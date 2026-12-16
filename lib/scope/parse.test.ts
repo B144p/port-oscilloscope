@@ -113,6 +113,6 @@ describe("parseScope", () => {
     assert.equal((d.boxes.find((b) => b.id === "prompt") as ScopeStack).rows.length, 5);
     assert.equal(d.edges.filter((e) => e.dashed && e.isNew).length, 3);
     assert.equal(d.edges.filter((e) => e.async).length, 1);
-    assert.deepEqual([d.cols, d.rows], [26, 16]);
+    assert.deepEqual([d.cols, d.rows], [27, 16]);
   });
 });

@@ -1,5 +1,6 @@
-import Markdown, { type Components } from "react-markdown";
+import Markdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { ScopeDiagramBlock } from "@/components/scope-diagram";
 
 type Tag = keyof React.JSX.IntrinsicElements;
 
@@ -14,6 +15,26 @@ function styled(tag: Tag, className: string, extra?: Record<string, unknown>) {
   }
   Styled.displayName = `Markdown.${tag}`;
   return Styled;
+}
+
+/** hast types, taken from react-markdown so no extra package is needed. */
+type Element = NonNullable<ExtraProps["node"]>;
+type ElementContent = Element["children"][number];
+
+/** The text of a `pre > code.language-scope` element, else undefined. */
+function scopeSource(pre: Element | undefined): string | undefined {
+  const code = pre?.children.find(
+    (child): child is Element => child.type === "element" && child.tagName === "code",
+  );
+  const classes = code?.properties.className;
+  if (!code || !Array.isArray(classes) || !classes.includes("language-scope")) {
+    return undefined;
+  }
+  const text = (nodes: ElementContent[]): string =>
+    nodes
+      .map((n) => (n.type === "text" ? n.value : n.type === "element" ? text(n.children) : ""))
+      .join("");
+  return text(code.children);
 }
 
 const components: Components = {
@@ -56,10 +77,18 @@ const components: Components = {
     "border-b border-green-dim/60 px-3 py-1.5 text-[11px] font-normal uppercase tracking-[0.05em] text-text-muted",
   ),
   td: styled("td", "border-b border-green-dim/30 px-3 py-1.5 align-top"),
-  pre: styled(
-    "pre",
-    "overflow-x-auto rounded-lg border border-green-dim/60 bg-bg-panel p-3 text-[12px] leading-5",
-  ),
+  // A ```scope fence is a diagram, not code. Anything else stays a
+  // scrolling code box.
+  pre: function Pre(props) {
+    const { node, children } = props;
+    const source = scopeSource(node);
+    if (source !== undefined) return <ScopeDiagramBlock source={source} />;
+    return (
+      <pre className="overflow-x-auto rounded-lg border border-green-dim/60 bg-bg-panel p-3 text-[12px] leading-5">
+        {children}
+      </pre>
+    );
+  },
   code: function Code(props) {
     const { className, children } = props;
     // Fenced blocks carry a language-* class; inline code has none.

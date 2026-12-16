@@ -28,17 +28,17 @@ edge hist -> trim
 edge summary -> trim "reads"
 edge summarize -> summary "writes"
 
-stack prompt "System prompt" at 20,0 width 6
+stack prompt "System prompt" at 20,0 width 7
 - Persona
 - ## Retrieved context
 - ## Earlier in this conversation new
 - Not-shared · deferred notes
 - Bubble style (≤ 8 bubbles)
-stack messages "Then the messages" at 20,7 width 6
+stack messages "Then the messages" at 20,7 width 7
 - Summary of earlier conversation
 - Newer messages, word for word
-node reply "Reply LLM" "one call, JSON bubbles" at 20,11 size 6x2
-node response "Response" "bubbles + chain suggestions" at 20,14 size 6x2 new
+node reply "Reply LLM" "one call, JSON bubbles" at 20,11 size 7x2
+node response "Response" "bubbles + chain suggestions" at 20,14 size 7x2 new
 
 edge vs -> prompt.1
 edge rules -> prompt.2 dashed new
