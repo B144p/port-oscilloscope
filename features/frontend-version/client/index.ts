@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { FrontendVersionsDocument } from "../frontend-version.graphql";
+import { FrontendVersionsOperation } from "@/lib/graphql/generated/operations";
 import { frontendVersionKeys } from "../keys";
 import type { FrontendVersionCatalog } from "../types";
 
@@ -8,7 +8,7 @@ export type { FrontendVersion, FrontendVersionCatalog } from "../types";
 export { FRONTEND_VERSION_KEY } from "../keys";
 
 async function fetchFrontendVersion(): Promise<FrontendVersionCatalog> {
-  return fetchSection(FrontendVersionsDocument, "frontendVersions");
+  return fetchSection(FrontendVersionsOperation, "frontendVersions");
 }
 
 // staleTime: 0 (unlike every other feature, which inherits the client's

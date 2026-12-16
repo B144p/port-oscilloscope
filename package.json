@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "codegen": "graphql-codegen --config codegen.ts",
+    "codegen": "graphql-codegen --config codegen.ts && node scripts/gen-operations.mjs",
     "test": "tsx --test lib/**/*.test.ts"
   },
   "dependencies": {

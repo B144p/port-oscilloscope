@@ -1,13 +1,13 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { ContactsDocument } from "../contact.graphql";
+import { ContactsOperation } from "@/lib/graphql/generated/operations";
 import { contactKeys } from "../keys";
 import type { Contact } from "../types";
 
 export type { Contact };
 
 async function fetchContacts(): Promise<Contact[]> {
-  return fetchSection(ContactsDocument, "contacts");
+  return fetchSection(ContactsOperation, "contacts");
 }
 
 export const contactsQuery = queryOptions({

@@ -1,9 +1,11 @@
-import type { TypedDocumentString } from "./generated/graphql";
+import type { PersistedOperation } from "./operation";
 import type { GraphQLResponse } from "./types";
 
 /**
  * Fetches one section through this app's /api/graphql (never port-server
- * directly), sending only the operation's persisted hash. Runs when the
+ * directly), sending only the operation's persisted hash. It takes a
+ * generated hash-only operation (lib/graphql/generated/operations.ts),
+ * never a document, so no query text reaches the client bundle. Runs when the
  * SSR boot prefetch didn't seed that section, on ErrorState's retry, or
  * for queries the boot doesn't cover (AI usage 7D/30D, the view ping).
  *
@@ -15,15 +17,11 @@ export async function fetchSection<
   TVariables,
   TRoot extends keyof TResult & string,
 >(
-  document: TypedDocumentString<TResult, TVariables>,
+  operation: PersistedOperation<TResult, TVariables>,
   root: TRoot,
   variables?: TVariables,
 ): Promise<NonNullable<TResult[TRoot]>> {
-  const id = document.__meta__?.hash;
-  if (typeof id !== "string") {
-    throw new Error(`${root}: document has no persisted hash — run pnpm codegen`);
-  }
-
+  const { id } = operation;
   const res = await fetch("/api/graphql", {
     method: "POST",
     headers: { "content-type": "application/json" },

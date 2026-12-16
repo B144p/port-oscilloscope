@@ -1,13 +1,13 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { ExperiencesDocument } from "../experience.graphql";
+import { ExperiencesOperation } from "@/lib/graphql/generated/operations";
 import { experienceKeys } from "../keys";
 import type { ExperienceEntry } from "../types";
 
 export type { ExperienceEntry };
 
 async function fetchExperience(): Promise<ExperienceEntry[]> {
-  return fetchSection(ExperiencesDocument, "experiences");
+  return fetchSection(ExperiencesOperation, "experiences");
 }
 
 export const experienceQuery = queryOptions({
