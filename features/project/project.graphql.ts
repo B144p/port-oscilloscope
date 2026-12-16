@@ -9,6 +9,7 @@ export const ProjectFields = graphql(`
     logo
     status
     order
+    markdown
     tags {
       id
       tag
