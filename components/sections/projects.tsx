@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { DataReadout } from "@/components/data-readout";
-import { ProjectMarkdownSections } from "@/components/project-markdown";
+import { projectMarkdownFields } from "@/components/project-markdown";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { useProjects, type Project } from "@/features/project/client";
 import { projectStatusMeta, resolveProject } from "@/lib/project-utils";
@@ -103,9 +103,9 @@ export function ProjectsSection() {
             label: "DESCRIPTION",
             value: project.description,
           },
+          ...projectMarkdownFields(project.markdown),
         ]}
       />
-      <ProjectMarkdownSections entries={project.markdown} />
     </div>
   );
 }

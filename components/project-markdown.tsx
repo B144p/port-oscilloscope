@@ -1,6 +1,7 @@
 import { useId } from "react";
 import Markdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { ReadoutField } from "@/components/data-readout";
 import { ScopeDiagramBlock } from "@/components/scope-diagram";
 import { cn } from "@/lib/utils";
 
@@ -164,30 +165,11 @@ export function ProjectMarkdown({ source }: { source: string }) {
   );
 }
 
-/** Every entry under the readout, titled MARKDOWN1, MARKDOWN2, … */
-export function ProjectMarkdownSections({ entries }: { entries: string[] }) {
-  // Unique per instance, for the same reason as the footnote prefix.
-  const uid = useId().replace(/[^\w-]/g, "");
-  if (!entries.length) return null;
-  return (
-    <div className="mt-6 flex flex-col gap-6">
-      {entries.map((source, index) => (
-        <section
-          // Entries have no id and are replaced as a whole list, so the
-          // position is the identity.
-          key={index}
-          aria-labelledby={`${uid}-markdown-${index + 1}`}
-          className="flex min-w-0 flex-col gap-2 border-t border-green-dim/40 pt-4"
-        >
-          <h3
-            id={`${uid}-markdown-${index + 1}`}
-            className="text-[11px] uppercase tracking-[0.05em] text-text-muted"
-          >
-            MARKDOWN{index + 1}
-          </h3>
-          <ProjectMarkdown source={source} />
-        </section>
-      ))}
-    </div>
-  );
+/** Every entry as a readout field, labelled MARKDOWN1, MARKDOWN2, … so
+ *  it sits in the same label/detail grid as STATUS or DESCRIPTION. */
+export function projectMarkdownFields(entries: string[]): ReadoutField[] {
+  return entries.map((source, index) => ({
+    label: `MARKDOWN${index + 1}`,
+    value: <ProjectMarkdown source={source} />,
+  }));
 }

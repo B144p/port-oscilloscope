@@ -26,13 +26,13 @@ export function DataReadout({
       {title ? (
         <h2 className="text-2xl font-medium text-green-bright">{title}</h2>
       ) : null}
-      <dl className="grid grid-cols-[12ch_1fr] gap-x-4 gap-y-2">
+      <dl className="grid grid-cols-[12ch_minmax(0,1fr)] gap-x-4 gap-y-2">
         {fields.map((field) => (
           <div key={field.label} className="contents">
             <dt className="text-[11px] uppercase tracking-[0.05em] leading-6 text-text-muted">
               {field.label}
             </dt>
-            <dd className="text-[13px] leading-6 text-green-mid">
+            <dd className="min-w-0 text-[13px] leading-6 text-green-mid">
               {field.value}
             </dd>
           </div>
