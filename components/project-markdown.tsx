@@ -166,10 +166,13 @@ export function ProjectMarkdown({ source }: { source: string }) {
 }
 
 /** Every entry as a readout field, labelled MARKDOWN1, MARKDOWN2, … so
- *  it sits in the same label/detail grid as STATUS or DESCRIPTION. */
+ *  it sits in the same label/detail grid as STATUS or DESCRIPTION. On
+ *  phones the entry goes full width under its label. */
 export function projectMarkdownFields(entries: string[]): ReadoutField[] {
   return entries.map((source, index) => ({
     label: `MARKDOWN${index + 1}`,
     value: <ProjectMarkdown source={source} />,
+    // A 12ch label column leaves too little room on a phone.
+    wide: true,
   }));
 }
