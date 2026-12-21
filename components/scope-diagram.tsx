@@ -92,7 +92,7 @@ function ScopeDiagramView({ diagram }: { diagram: ScopeDiagram }) {
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={describe(diagram)}
-        className="block h-auto font-mono"
+        className="mx-auto block h-auto font-mono"
         style={{
           width: "100%",
           maxWidth: width,
