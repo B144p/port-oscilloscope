@@ -1,13 +1,13 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { EducationsDocument } from "../education.graphql";
+import { EducationsOperation } from "@/lib/graphql/generated/operations";
 import { educationKeys } from "../keys";
 import type { EducationEntry } from "../types";
 
 export type { EducationEntry };
 
 async function fetchEducation(): Promise<EducationEntry[]> {
-  return fetchSection(EducationsDocument, "educations");
+  return fetchSection(EducationsOperation, "educations");
 }
 
 export const educationQuery = queryOptions({

@@ -28,7 +28,7 @@ type Documents = {
     "\n  query Experiences {\n    experiences {\n      ...ExperienceFields\n    }\n  }\n": typeof types.ExperiencesDocument,
     "\n  fragment FrontendVersionsFields on FrontendVersionList {\n    totalViews\n    versions {\n      id\n      key\n      url\n      title\n      description\n      thumbnail\n      order\n      views\n    }\n  }\n": typeof types.FrontendVersionsFieldsFragmentDoc,
     "\n  query FrontendVersions {\n    frontendVersions {\n      ...FrontendVersionsFields\n    }\n  }\n": typeof types.FrontendVersionsDocument,
-    "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n": typeof types.ProjectFieldsFragmentDoc,
+    "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    markdown\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n": typeof types.ProjectFieldsFragmentDoc,
     "\n  query Projects {\n    projects {\n      ...ProjectFields\n    }\n  }\n": typeof types.ProjectsDocument,
     "\n  fragment StatisticFields on Statistic {\n    id\n    startDate\n    endDate\n    totalSeconds\n    humanReadable\n    languages {\n      id\n      language\n      totalSeconds\n      humanReadable\n      percent\n    }\n    operatingSystems {\n      id\n      os\n      totalSeconds\n      humanReadable\n      percent\n    }\n    contributions {\n      id\n      date\n      totalSeconds\n    }\n  }\n": typeof types.StatisticFieldsFragmentDoc,
     "\n  query Statistic {\n    statistic {\n      ...StatisticFields\n    }\n  }\n": typeof types.StatisticDocument,
@@ -47,7 +47,7 @@ const documents: Documents = {
     "\n  query Experiences {\n    experiences {\n      ...ExperienceFields\n    }\n  }\n": types.ExperiencesDocument,
     "\n  fragment FrontendVersionsFields on FrontendVersionList {\n    totalViews\n    versions {\n      id\n      key\n      url\n      title\n      description\n      thumbnail\n      order\n      views\n    }\n  }\n": types.FrontendVersionsFieldsFragmentDoc,
     "\n  query FrontendVersions {\n    frontendVersions {\n      ...FrontendVersionsFields\n    }\n  }\n": types.FrontendVersionsDocument,
-    "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n": types.ProjectFieldsFragmentDoc,
+    "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    markdown\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n": types.ProjectFieldsFragmentDoc,
     "\n  query Projects {\n    projects {\n      ...ProjectFields\n    }\n  }\n": types.ProjectsDocument,
     "\n  fragment StatisticFields on Statistic {\n    id\n    startDate\n    endDate\n    totalSeconds\n    humanReadable\n    languages {\n      id\n      language\n      totalSeconds\n      humanReadable\n      percent\n    }\n    operatingSystems {\n      id\n      os\n      totalSeconds\n      humanReadable\n      percent\n    }\n    contributions {\n      id\n      date\n      totalSeconds\n    }\n  }\n": types.StatisticFieldsFragmentDoc,
     "\n  query Statistic {\n    statistic {\n      ...StatisticFields\n    }\n  }\n": types.StatisticDocument,
@@ -108,7 +108,7 @@ export function graphql(source: "\n  query FrontendVersions {\n    frontendVersi
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n"): typeof import('./graphql').ProjectFieldsFragmentDoc;
+export function graphql(source: "\n  fragment ProjectFields on Project {\n    id\n    title\n    description\n    preview\n    logo\n    status\n    order\n    markdown\n    tags {\n      id\n      tag\n    }\n    sources {\n      id\n      title\n      url\n    }\n  }\n"): typeof import('./graphql').ProjectFieldsFragmentDoc;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

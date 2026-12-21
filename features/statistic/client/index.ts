@@ -1,13 +1,13 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { StatisticDocument } from "../statistic.graphql";
+import { StatisticOperation } from "@/lib/graphql/generated/operations";
 import { statisticKeys } from "../keys";
 import type { Statistic } from "../types";
 
 export type { Statistic, LanguageStat, OsStat, Contribution } from "../types";
 
 async function fetchStatistic(): Promise<Statistic> {
-  return fetchSection(StatisticDocument, "statistic");
+  return fetchSection(StatisticOperation, "statistic");
 }
 
 export const statisticQuery = queryOptions({

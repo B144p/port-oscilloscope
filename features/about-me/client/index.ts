@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { AboutMeDocument } from "../about-me.graphql";
+import { AboutMeOperation } from "@/lib/graphql/generated/operations";
 import { aboutMeKeys } from "../keys";
 import type { AboutMe } from "../types";
 
@@ -10,7 +10,7 @@ export type { AboutMe };
 // seed this key — i.e. that section failed, or ErrorState's retry fires.
 // Always goes through this app's own /api/graphql, never port-server.
 async function fetchAboutMe(): Promise<AboutMe> {
-  return fetchSection(AboutMeDocument, "aboutMe");
+  return fetchSection(AboutMeOperation, "aboutMe");
 }
 
 export const aboutMeQuery = queryOptions({

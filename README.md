@@ -75,6 +75,21 @@ pnpm codegen
 
 and commit the regenerated files with the change.
 
+`pnpm codegen` also writes `lib/graphql/generated/operations.ts`: one
+hash-only constant per operation (`ProjectsOperation`, …). Client code
+fetches with these and must not import a `*.graphql.ts` document, because
+that puts the query text in the browser bundle. Only server code (the
+Boot prefetch, the BFF route) reads the text, by hash, from
+`persisted-documents.json`.
+
+### Tests
+
+```bash
+pnpm test
+```
+
+runs the scope diagram parser and layout tests (`lib/**/*.test.ts`).
+
 ## Project structure
 
 ```
@@ -86,10 +101,11 @@ components/boot-sequence.tsx
 components/scanlines.tsx
 components/easter-egg/    # hidden terminal (`~` to toggle)
 app/api/graphql/          # BFF route: forwards only operations this app ships (persisted hashes)
-features/*/*.graphql.ts   # GraphQL fragment + query per section (input to `pnpm codegen`)
+features/*/*.graphql.ts   # GraphQL fragment + query per section (input to `pnpm codegen`; server-only imports)
 features/*/client/        # React Query hooks — fetch via this app's /api/graphql, never the backend
 features/boot/            # one Boot query that prefetches every section during SSR
-lib/graphql/              # generated types, client fetchSection helper, response types
+lib/graphql/              # generated types + hash-only operations, client fetchSection helper
+lib/scope/                # ```scope diagram parser and layout (project MARKDOWN sections)
 lib/backend.ts             # the only file that reads API_URL / PROXY_SHARED_SECRET
 lib/query-client.ts        # React Query client (server: fresh per request, browser: singleton)
 lib/site-config.ts         # channel list, hero handle/role, build metadata

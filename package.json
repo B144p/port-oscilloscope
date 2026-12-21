@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "codegen": "graphql-codegen --config codegen.ts"
+    "codegen": "graphql-codegen --config codegen.ts && node scripts/gen-operations.mjs",
+    "test": "tsx --test lib/**/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -18,7 +19,9 @@
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
     "recharts": "3.8.0",
+    "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "shadcn": "^4.13.1",
     "tailwind-merge": "^3.6.0",
@@ -36,6 +39,7 @@
     "eslint-config-next": "16.2.10",
     "graphql": "^16.15.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

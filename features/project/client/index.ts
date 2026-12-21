@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSection } from "@/lib/graphql/client";
-import { ProjectsDocument } from "../project.graphql";
+import { ProjectsOperation } from "@/lib/graphql/generated/operations";
 import { sortProjects } from "../order";
 import { projectKeys } from "../keys";
 import type { Project } from "../types";
@@ -8,7 +8,7 @@ import type { Project } from "../types";
 export type { Project, ProjectStatusValue, ProjectTag, ProjectSource } from "../types";
 
 async function fetchProjects(): Promise<Project[]> {
-  return sortProjects(await fetchSection(ProjectsDocument, "projects"));
+  return sortProjects(await fetchSection(ProjectsOperation, "projects"));
 }
 
 export const projectsQuery = queryOptions({

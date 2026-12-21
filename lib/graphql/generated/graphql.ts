@@ -158,6 +158,8 @@ export type Project = {
   description: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   logo: Maybe<Scalars['String']['output']>;
+  /** Sections under the description, shown as MARKDOWN1, MARKDOWN2, … in list order. Markdown without raw HTML; ```scope blocks are diagrams. */
+  markdown: Array<Scalars['String']['output']>;
   order: Scalars['Int']['output'];
   preview: Maybe<Scalars['String']['output']>;
   sources: Array<ProjectSource>;
@@ -317,7 +319,7 @@ export type AiUsageQuery = { __typename?: 'Query', aiUsage: { __typename?: 'AiUs
 export type BootQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type BootQuery = { __typename?: 'Query', aboutMe: { __typename?: 'AboutMe', id: string, intro: string, bio: string | null, mission: string | null, displayName: string | null, handle: string | null, role: string | null, location: string | null, avatar: string | null, resumeUrl: string | null, availability: string | null } | null, educations: Array<{ __typename?: 'Education', id: string, title: string, startDate: number, endDate: number | null, descriptions: Array<{ __typename?: 'EducationDescription', id: string, description: string }> }> | null, experiences: Array<{ __typename?: 'Experience', id: string, company: string, role: string, startDate: number, endDate: number | null, responsibilities: Array<{ __typename?: 'ExperienceResponsibility', id: string, description: string }> }> | null, projects: Array<{ __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> }> | null, contacts: Array<{ __typename?: 'Contact', id: string, title: string, url: string }> | null, statistic: { __typename?: 'Statistic', id: string, startDate: number, endDate: number, totalSeconds: number, humanReadable: string, languages: Array<{ __typename?: 'StatisticLanguage', id: string, language: string, totalSeconds: number, humanReadable: string, percent: number }>, operatingSystems: Array<{ __typename?: 'StatisticOs', id: string, os: string, totalSeconds: number, humanReadable: string, percent: number }>, contributions: Array<{ __typename?: 'Contribution', id: string, date: number, totalSeconds: number }> } | null, frontendVersions: { __typename?: 'FrontendVersionList', totalViews: number, versions: Array<{ __typename?: 'FrontendVersion', id: string, key: string, url: string, title: string, description: string | null, thumbnail: string | null, order: number, views: number }> } | null, aiUsage: { __typename?: 'AiUsage', unpricedModels: Array<string>, range: { __typename?: 'AiUsageRange', from: string | null, to: string | null }, totals: { __typename?: 'AiUsageTotals', requests: number, inputTokens: number, outputTokens: number, cacheWriteTokens: number, cacheReadTokens: number, tokens: number, estimatedCostUsd: number }, models: Array<{ __typename?: 'AiUsageModel', model: string, requests: number, inputTokens: number, outputTokens: number, cacheWriteTokens: number, cacheReadTokens: number, tokens: number, estimatedCostUsd: number | null }>, clients: Array<{ __typename?: 'AiUsageClient', client: string, requests: number, tokens: number, percent: number }>, daily: Array<{ __typename?: 'AiUsageDay', date: string, requests: number, tokens: number, estimatedCostUsd: number, hasUnpricedModels: boolean }> } | null };
+export type BootQuery = { __typename?: 'Query', aboutMe: { __typename?: 'AboutMe', id: string, intro: string, bio: string | null, mission: string | null, displayName: string | null, handle: string | null, role: string | null, location: string | null, avatar: string | null, resumeUrl: string | null, availability: string | null } | null, educations: Array<{ __typename?: 'Education', id: string, title: string, startDate: number, endDate: number | null, descriptions: Array<{ __typename?: 'EducationDescription', id: string, description: string }> }> | null, experiences: Array<{ __typename?: 'Experience', id: string, company: string, role: string, startDate: number, endDate: number | null, responsibilities: Array<{ __typename?: 'ExperienceResponsibility', id: string, description: string }> }> | null, projects: Array<{ __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, markdown: Array<string>, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> }> | null, contacts: Array<{ __typename?: 'Contact', id: string, title: string, url: string }> | null, statistic: { __typename?: 'Statistic', id: string, startDate: number, endDate: number, totalSeconds: number, humanReadable: string, languages: Array<{ __typename?: 'StatisticLanguage', id: string, language: string, totalSeconds: number, humanReadable: string, percent: number }>, operatingSystems: Array<{ __typename?: 'StatisticOs', id: string, os: string, totalSeconds: number, humanReadable: string, percent: number }>, contributions: Array<{ __typename?: 'Contribution', id: string, date: number, totalSeconds: number }> } | null, frontendVersions: { __typename?: 'FrontendVersionList', totalViews: number, versions: Array<{ __typename?: 'FrontendVersion', id: string, key: string, url: string, title: string, description: string | null, thumbnail: string | null, order: number, views: number }> } | null, aiUsage: { __typename?: 'AiUsage', unpricedModels: Array<string>, range: { __typename?: 'AiUsageRange', from: string | null, to: string | null }, totals: { __typename?: 'AiUsageTotals', requests: number, inputTokens: number, outputTokens: number, cacheWriteTokens: number, cacheReadTokens: number, tokens: number, estimatedCostUsd: number }, models: Array<{ __typename?: 'AiUsageModel', model: string, requests: number, inputTokens: number, outputTokens: number, cacheWriteTokens: number, cacheReadTokens: number, tokens: number, estimatedCostUsd: number | null }>, clients: Array<{ __typename?: 'AiUsageClient', client: string, requests: number, tokens: number, percent: number }>, daily: Array<{ __typename?: 'AiUsageDay', date: string, requests: number, tokens: number, estimatedCostUsd: number, hasUnpricedModels: boolean }> } | null };
 
 export type ContactFieldsFragment = { __typename?: 'Contact', id: string, title: string, url: string };
 
@@ -347,12 +349,12 @@ export type FrontendVersionsQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type FrontendVersionsQuery = { __typename?: 'Query', frontendVersions: { __typename?: 'FrontendVersionList', totalViews: number, versions: Array<{ __typename?: 'FrontendVersion', id: string, key: string, url: string, title: string, description: string | null, thumbnail: string | null, order: number, views: number }> } | null };
 
-export type ProjectFieldsFragment = { __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> };
+export type ProjectFieldsFragment = { __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, markdown: Array<string>, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> };
 
 export type ProjectsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ProjectsQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> }> | null };
+export type ProjectsQuery = { __typename?: 'Query', projects: Array<{ __typename?: 'Project', id: string, title: string, description: string, preview: string | null, logo: string | null, status: ProjectStatus, order: number, markdown: Array<string>, tags: Array<{ __typename?: 'ProjectTag', id: string, tag: string }>, sources: Array<{ __typename?: 'ProjectSource', id: string, title: string, url: string }> }> | null };
 
 export type StatisticFieldsFragment = { __typename?: 'Statistic', id: string, startDate: number, endDate: number, totalSeconds: number, humanReadable: string, languages: Array<{ __typename?: 'StatisticLanguage', id: string, language: string, totalSeconds: number, humanReadable: string, percent: number }>, operatingSystems: Array<{ __typename?: 'StatisticOs', id: string, os: string, totalSeconds: number, humanReadable: string, percent: number }>, contributions: Array<{ __typename?: 'Contribution', id: string, date: number, totalSeconds: number }> };
 
@@ -491,6 +493,7 @@ export const ProjectFieldsFragmentDoc = new TypedDocumentString(`
   logo
   status
   order
+  markdown
   tags {
     id
     tag
@@ -720,6 +723,7 @@ fragment ProjectFields on Project {
   logo
   status
   order
+  markdown
   tags {
     id
     tag
@@ -755,7 +759,7 @@ fragment StatisticFields on Statistic {
     date
     totalSeconds
   }
-}`, {"hash":"59d741da0c7ea06a224842dae89db2917d2d6d98"}) as unknown as TypedDocumentString<BootQuery, BootQueryVariables>;
+}`, {"hash":"0557c502e2622e8cbe0f9ada1bffeec9067df11d"}) as unknown as TypedDocumentString<BootQuery, BootQueryVariables>;
 export const ContactsDocument = new TypedDocumentString(`
     query Contacts {
   contacts {
@@ -833,6 +837,7 @@ export const ProjectsDocument = new TypedDocumentString(`
   logo
   status
   order
+  markdown
   tags {
     id
     tag
@@ -842,7 +847,7 @@ export const ProjectsDocument = new TypedDocumentString(`
     title
     url
   }
-}`, {"hash":"1844fe36ed9e37881aad7f4f540fee98510cd63f"}) as unknown as TypedDocumentString<ProjectsQuery, ProjectsQueryVariables>;
+}`, {"hash":"5b01d50ed687d7f69a06df266ce882358c4548a1"}) as unknown as TypedDocumentString<ProjectsQuery, ProjectsQueryVariables>;
 export const StatisticDocument = new TypedDocumentString(`
     query Statistic {
   statistic {

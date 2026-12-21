@@ -1,0 +1,49 @@
+# Conversation Chain report, "Closer look: what the reply LLM receives".
+# The acceptance diagram for the scope renderer: three branches, the
+# system-prompt stack, dashed new links and one async edge.
+
+label "1 · Search" at 0,0
+node msg "Visitor message" "+ history from client" at 0,1
+node rw "Rewrite (LLM)" "last 6 msgs → ≤ 5 queries" at 5,1
+node plan "Answer plan" "first 2 searched, rest offered" at 10,1
+node vs "Vector search" "top 5 each, dist ≤ 0.7" at 15,1
+edge msg -> rw
+edge rw -> plan
+edge plan -> vs
+
+label "2 · Chain (new)" at 10,3 new
+node path "Session path" "last 6 turns (DB)" at 10,4 new
+node map "Knowledge map" "links (DB)" at 10,7 new
+node rules "Chain rules" "2 recent turns, parents, links · ≤ 6 extra" at 15,4 size 4x3 new
+edge vs -> rules "hits"
+edge path -> rules dashed new
+edge map -> rules dashed new
+
+label "3 · History (compact)" at 0,9
+node hist "Client history" "every message, resent" at 0,10
+node trim "Trim" "summary replaces old msgs" at 5,10
+node summary "Summary" "Conversation row (DB)" at 5,13
+node summarize "Summarize (LLM)" "every 10 user msgs" at 10,13
+edge hist -> trim
+edge summary -> trim "reads"
+edge summarize -> summary "writes"
+
+stack prompt "System prompt" at 20,0 width 7
+- Persona
+- ## Retrieved context
+- ## Earlier in this conversation new
+- Not-shared · deferred notes
+- Bubble style (≤ 8 bubbles)
+stack messages "Then the messages" at 20,7 width 7
+- Summary of earlier conversation
+- Newer messages, word for word
+node reply "Reply LLM" "one call, JSON bubbles" at 20,11 size 7x2
+node response "Response" "bubbles + chain suggestions" at 20,14 size 7x2 new
+
+edge vs -> prompt.1
+edge rules -> prompt.2 dashed new
+edge trim -> messages.0
+edge trim -> messages.1
+edge messages -> reply
+edge reply -> response
+edge reply -> summarize "after reply, async" async
